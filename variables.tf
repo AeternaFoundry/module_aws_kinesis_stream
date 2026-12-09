@@ -18,6 +18,10 @@ Optional:
     - warm_throughput_mib_ps
     - stream_mode_details (block):
         - stream_mode (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -36,6 +40,11 @@ EOT
     warm_throughput_mib_ps    = optional(number)
     stream_mode_details = optional(object({
       stream_mode = string
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
     }))
   }))
   validation {

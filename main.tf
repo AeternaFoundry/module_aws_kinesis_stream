@@ -21,5 +21,14 @@ resource "aws_kinesis_stream" "kinesis_streams" {
       stream_mode = stream_mode_details.value.stream_mode
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
